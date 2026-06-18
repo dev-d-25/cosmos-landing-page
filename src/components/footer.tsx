@@ -3,8 +3,11 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { useVariant } from "./variant-context";
+import { cn } from "@/lib/utils";
+
+const APP_URL = "http://cosmos-pi-beige.vercel.app";
 
 export default function Footer() {
   const variant = useVariant();
@@ -72,9 +75,15 @@ export default function Footer() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
           >
-            <Button className="w-fit 4xl:text-2xl 4xl:px-12 4xl:h-18" size="lg">
+            <Link
+              href={APP_URL}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "w-fit 4xl:text-2xl 4xl:px-12 4xl:h-18"
+              )}
+            >
               {variant.footer.cta}
-            </Button>
+            </Link>
           </motion.div>
         </section>
       </motion.div>
