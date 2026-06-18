@@ -14,28 +14,18 @@ export default function Footer() {
   const socialLinks: { label: string; href: string; icon: string }[] = [
     {
       label: "X",
-      href: "#",
+      href: "https://x.com/vagheladev25",
       icon: "/icons/x.svg",
     },
     {
+      label: "GitHub",
+      href: "https://github.com/dev-d-25",
+      icon: "/icons/github.svg",
+    },
+    {
       label: "LinkedIn",
-      href: "#",
+      href: "https://www.linkedin.com/in/dev-vaghela/",
       icon: "/icons/linkedin.svg",
-    },
-    {
-      label: "Facebook",
-      href: "#",
-      icon: "/icons/facebook.svg",
-    },
-    {
-      label: "Instagram",
-      href: "#",
-      icon: "/icons/instagram.svg",
-    },
-    {
-      label: "Tiktok",
-      href: "#",
-      icon: "/icons/tiktok.svg",
     },
   ];
 
