@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cosmos landing page copy: Speed Kills Tabs</title>
+    <style>
+      :root {
+        --bg: oklch(1 0 0);
+        --fg: oklch(0.147 0.004 49.25);
+        --muted: oklch(0.553 0.013 58.071);
+        --muted-bg: oklch(0.97 0.001 106.424);
+        --border: oklch(0.923 0.003 48.717);
+        --primary: oklch(0.553 0.195 38.402);
+        --primary-fg: oklch(0.98 0.016 73.684);
+        --card: oklch(1 0 0);
+        --card-fg: oklch(0.147 0.004 49.25);
+        --radius: 0.625rem;
+        --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      }
+      .dark {
+        --bg: oklch(0.147 0.004 49.25);
+        --fg: oklch(0.985 0.001 106.423);
+        --muted: oklch(0.709 0.01 56.259);
+        --muted-bg: oklch(0.268 0.007 34.298);
+        --border: oklch(1 0 0 / 10%);
+        --primary: oklch(0.47 0.157 37.304);
+        --primary-fg: oklch(0.98 0.016 73.684);
+        --card: oklch(0.216 0.006 56.043);
+        --card-fg: oklch(0.985 0.001 106.423);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: var(--font-sans);
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      .page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      header.top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 32px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .brand-name {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 14px;
+      }
+      .theme-toggle {
+        background: transparent;
+        color: var(--fg);
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      h1, h2, h3, h4 {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin: 0 0 12px;
+      }
+      h1 { font-size: 32px; line-height: 1.2; }
+      h2 { font-size: 22px; }
+      h3 { font-size: 16px; }
+      h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+      p { margin: 0 0 12px; }
+      code, kbd {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        background: var(--muted-bg);
+        padding: 2px 6px;
+        border: 1px solid var(--border);
+      }
+      a { color: inherit; }
+
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .panel {
+        border: 1px solid var(--border);
+        padding: 32px;
+        background: var(--card);
+        color: var(--card-fg);
+      }
+      .panel .panel-intro {
+        border-left: 2px solid var(--primary);
+        padding: 4px 0 4px 16px;
+        margin: 0 0 32px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .section {
+        margin-bottom: 36px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+      .section h2 {
+        margin-bottom: 4px;
+      }
+      .section .section-tag {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .copy-block {
+        background: var(--muted-bg);
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+      }
+      .copy-block .label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .copy-block .text {
+        font-size: 15px;
+        color: var(--fg);
+        line-height: 1.5;
+      }
+      .copy-block.large .text { font-size: 22px; font-weight: 600; line-height: 1.3; }
+      .copy-block.cta .text {
+        display: inline-block;
+        background: var(--primary);
+        color: var(--primary-fg);
+        padding: 10px 18px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      @media (min-width: 720px) {
+        .features { grid-template-columns: repeat(3, 1fr); }
+      }
+      .feature {
+        background: var(--muted-bg);
+        padding: 16px;
+        border: 1px solid var(--border);
+      }
+      .feature h3 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      .feature p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .stat {
+        text-align: center;
+        padding: 16px 8px;
+        background: var(--muted-bg);
+        border: 1px solid var(--border);
+      }
+      .stat .value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--fg);
+        line-height: 1;
+      }
+      .stat .label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .pricing {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      @media (min-width: 720px) {
+        .pricing { grid-template-columns: 1fr 1fr; }
+      }
+      .tier {
+        background: var(--muted-bg);
+        padding: 20px;
+        border: 1px solid var(--border);
+      }
+      .tier.pro {
+        border: 1px solid var(--primary);
+        background: var(--bg);
+      }
+      .tier .tier-name {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .tier .price {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .tier .price small { font-size: 14px; color: var(--muted); font-weight: 400; }
+      .tier ul { padding: 0; margin: 12px 0 16px; list-style: none; }
+      .tier li {
+        font-size: 13px;
+        padding: 4px 0;
+        color: var(--fg);
+        position: relative;
+        padding-left: 16px;
+      }
+      .tier li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 11px;
+        width: 6px;
+        height: 6px;
+        background: var(--primary);
+      }
+      .tier button {
+        width: 100%;
+        padding: 10px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        border: 0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+      }
+      .tier:not(.pro) button {
+        background: transparent;
+        color: var(--fg);
+        border: 1px solid var(--border);
+      }
+
+      .footer-bar {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <span class="brand-mark">C</span>
+          <span class="brand-name">Cosmos / Copy preview</span>
+        </div>
+        <button class="theme-toggle" onclick="document.body.classList.toggle('dark')">Toggle dark mode</button>
+      </header>
+
+      <p class="meta">
+        Copy variant for the Cosmos landing page: <strong>Speed Kills Tabs</strong>. Cosmos is a keyboard-first mail and calendar app for Gmail and Google Calendar.
+      </p>
+
+      <div class="panel">
+        <div class="panel-intro">
+          <strong>Angle:</strong> Lead with speed. Compete with Superhuman on the keyboard dimension. The pitch is simple: you will be faster.<br/>
+          <strong>Promise:</strong> One keystroke per action. One window for everything. One way to get through email fast.
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Navbar</div>
+          <h4>Items</h4>
+          <div class="copy-block"><div class="text">Product &nbsp;&middot;&nbsp; Pricing &nbsp;&middot;&nbsp; Company</div></div>
+          <h4>Buttons</h4>
+          <div class="copy-block"><div class="text">Log in &nbsp; / &nbsp; Start free</div></div>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Hero</div>
+          <div class="copy-block large"><div class="text">The fastest way to finish your inbox.</div></div>
+          <h4>Subheadline</h4>
+          <div class="copy-block"><div class="text">Cosmos is a keyboard-first mail and calendar client. Connect Gmail and Google Calendar, then get through your day at the speed of your fingers.</div></div>
+          <h4>Primary CTA</h4>
+          <div class="copy-block cta"><div class="text">Start free</div></div>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Features</div>
+          <h2>Every action. One keystroke.</h2>
+          <p style="color: var(--muted); font-size: 14px;">No menus. No toolbars. No reaching for the mouse. Cosmos is built for people who count keystrokes.</p>
+          <div class="features">
+            <div class="feature">
+              <h3>Muscle memory becomes productivity</h3>
+              <p>J and K to navigate. E to archive. R to reply. Cmd+K opens everything.</p>
+            </div>
+            <div class="feature">
+              <h3>Calendar without leaving the thread</h3>
+              <p>Read an email, see the meeting it mentions. Click to see every email about it.</p>
+            </div>
+            <div class="feature">
+              <h3>AI that knows your inbox</h3>
+              <p>Draft replies, find old threads, schedule meetings. It reads your mail and calendar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Integrations / tools</div>
+          <h2>Built on top of Gmail and Google Calendar</h2>
+          <p style="color: var(--muted); font-size: 14px;">Connect in one click. Cosmos handles the rest.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Stats</div>
+          <h2>Speed you can feel</h2>
+          <p style="color: var(--muted); font-size: 14px;">Cosmos is built for people who measure their day in minutes saved.</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="value">2x</div>
+              <div class="label">Faster than Gmail</div>
+            </div>
+            <div class="stat">
+              <div class="value">50ms</div>
+              <div class="label">Average shortcut response</div>
+            </div>
+            <div class="stat">
+              <div class="value">0</div>
+              <div class="label">Mouse clicks needed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Team / Testimonials</div>
+          <h2>Made by people who refuse to touch a trackpad</h2>
+          <h2 style="color: var(--muted);">The keyboard-first crowd</h2>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Pricing</div>
+          <h2>Free while you try it</h2>
+          <p style="color: var(--muted); font-size: 14px;">Pay when you realize you cannot go back.</p>
+          <div class="pricing">
+            <div class="tier">
+              <div class="tier-name">Free</div>
+              <div class="price">$0<small> / month</small></div>
+              <ul>
+                <li>1 Gmail account</li>
+                <li>Full keyboard shortcut set</li>
+                <li>Google Calendar built into the inbox</li>
+                <li>Unlimited search</li>
+              </ul>
+              <button>Start free</button>
+            </div>
+            <div class="tier pro">
+              <div class="tier-name">Pro</div>
+              <div class="price">$12<small> / month</small></div>
+              <ul>
+                <li>Unlimited Gmail accounts</li>
+                <li>Snooze, send later, follow-up reminders</li>
+                <li>Read receipts and link tracking</li>
+                <li>Priority support</li>
+              </ul>
+              <button>Upgrade to Pro</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-tag">Footer CTA</div>
+          <h2>Get through your inbox faster</h2>
+          <p style="color: var(--muted); font-size: 14px;">Connect Gmail and feel the difference in five minutes.</p>
+          <div class="copy-block cta"><div class="text">Start free</div></div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>Cosmos copy preview. Files live in <code>src/content/copy/</code>.</span>
+      </div>
+    </div>
+  </body>
+</html>
